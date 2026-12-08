@@ -52,15 +52,21 @@
   TEMPO TOTAL:  T(n) = B * O(1) + O(n) = O(n), mais precisamente Θ(n),
                 pois todo byte precisa ser lido ao menos uma vez.
 
-  ESPAÇO AUXILIAR: O(1). A classe processa a mensagem em fluxo (streaming):
-                guarda apenas um buffer de no máximo 64 bytes, o estado
-                H de 8 palavras, o vetor W de 64 palavras e um contador,
-                independentemente de n. (A própria entrada ocupa O(n),
-                mas ela não é copiada nem preenchida por inteiro.)
+  ESPAÇO AUXILIAR (pior caso): O(n). Em atualizar(), o texto é convertido
+                para bytes (encode cria uma cópia de n bytes) e os dados
+                recebidos são acrescentados ao buffer antes de os blocos
+                completos serem processados; numa única chamada com a
+                mensagem inteira, o buffer chega a n + 63 bytes.
+                As demais estruturas são de tamanho fixo: estado H
+                (8 palavras), vetor W (64 palavras) e contador -> O(1).
+                Se a mensagem for enviada em partes de tamanho limitado
+                (como no teste de 1.000.000 de 'a' em partes de 1000),
+                o buffer fica limitado ao tamanho da parte + 63 bytes.
 
   A opção 3 do menu mede o tempo para entradas que dobram de tamanho.
-  Se o tempo também dobra, confirma-se experimentalmente o crescimento
-  linear. O valor absoluto depende do computador e da carga do sistema.
+  Se o tempo também dobra, o resultado é compatível com o crescimento
+  linear. A medição não é uma prova: a complexidade O(n) é demonstrada
+  pela análise acima. O valor absoluto depende do computador e da carga.
 
  3. ORGANIZAÇÃO ORIENTADA A OBJETOS
  ----------------------------------
@@ -318,8 +324,8 @@ class MedidorDesempenho:
             print(f"{tamanho:15} | {blocos:6} | {tempo:18.3f} | {razao}")
             anterior = tempo
         print("\nCom a entrada dobrando, o tempo também dobra (razão ~2x):"
-              " crescimento linear, O(n).")
-        print("Espaço auxiliar: O(1) (processamento em fluxo).")
+              " resultado compatível com O(n).")
+        print("Espaço auxiliar (pior caso): O(n).")
 
 
 class Aplicacao:

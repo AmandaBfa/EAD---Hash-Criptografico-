@@ -1,4 +1,4 @@
-# EAD — Hash Criptográfico (SHA-256)
+# AED — Hash Criptográfico (SHA-256)
 
 Atividade Externa da Disciplina (AED) de Criptografia — PUC Goiás.
 
@@ -10,8 +10,8 @@ Implementação do algoritmo de hash criptográfico **SHA-256** (FIPS 180-4) em 
 
 | Arquivo | Descrição |
 |---|---|
-| `sha256_aed.txt` | Versão de entrega da atividade (formato pedido: `.txt`) |
-| `sha256_aed.py` | Versão completa e comentada, pronta para executar |
+| `sha256_aed.txt` | Arquivo de entrega da atividade (formato pedido: `.txt`), com o mesmo código do `.py` |
+| `sha256_aed.py` | Mesmo código, com extensão `.py` para executar |
 
 ## Como executar
 
@@ -51,9 +51,11 @@ Sendo *n* o tamanho da mensagem em bytes:
 | Processar um bloco (48 expansões + 64 rodadas fixas) | O(1) |
 | Padding final (até 2 blocos extras) | O(1) |
 | **Tempo total** | **O(n)** |
-| **Espaço auxiliar** (processamento em fluxo) | **O(1)** |
+| **Espaço auxiliar** (pior caso) | **O(n)** |
 
-Medição prática (opção 3 do menu): quando o tamanho da entrada dobra, o tempo também dobra, o que confirma o crescimento linear.
+Medição prática (opção 3 do menu): quando o tamanho da entrada dobra, o tempo também dobra. O resultado é compatível com o crescimento linear, mas não é uma prova: a complexidade O(n) vem da análise acima.
+
+O espaço auxiliar é O(n) no pior caso porque `atualizar()` converte o texto para bytes (uma cópia de n bytes) e acrescenta os dados recebidos ao buffer antes de processar os blocos completos. As demais estruturas (estado H, vetor W, contador) têm tamanho fixo.
 
 | Tamanho (bytes) | Tempo (ms) | Razão |
 |---|---|---|
